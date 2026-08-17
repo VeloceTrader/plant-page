@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Guides &mdash; Plant Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">plant shop</a>
+    <nav class="main-nav">
+      <a href="index.html">shop</a>
+      <a href="care-guides.html">care guides</a>
+      <a href="about.html">about</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Search">&#128269;</button>
+      <button class="icon-btn snipcart-checkout" aria-label="Cart">
+        &#128717;
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-content">
+    <h1>Care guides</h1>
+    <p>General watering, light, and repotting tips will live here &mdash; either as one guide per plant, or grouped by category (low light, succulents, flowering, etc).</p>
+    <p>Placeholder for now. Each product page already has quick care facts (light, difficulty, size) pulled from the catalog.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Free shipping over $75 &middot; 30-day guarantee &middot; est. small-batch plant shop</div>
+</footer>
+
+<script src="js/plants-data.js"></script>
+<div hidden id="snipcart" data-api-key="YOUR_PUBLIC_API_KEY"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js"></script>
+</body>
+</html>

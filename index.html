@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Shop &mdash; bring the outside in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">plant shop</a>
+    <nav class="main-nav">
+      <a href="index.html">shop</a>
+      <a href="care-guides.html">care guides</a>
+      <a href="about.html">about</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Search">&#128269;</button>
+      <button class="icon-btn snipcart-checkout" aria-label="Cart">
+        &#128717;
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">plants, rooted in care</div>
+    <h1>Bring the outside in</h1>
+    <p>Hand-picked houseplants and easy-care botanicals, delivered to your door &mdash; with the care notes to keep them thriving.</p>
+    <a href="#shop" class="btn btn-primary">Shop the collection</a>
+  </div>
+</section>
+
+<main class="container" id="shop">
+  <div class="filter-bar" id="filter-bar"></div>
+  <div class="section-title">
+    <span>All plants</span>
+    <span class="result-count" id="result-count"></span>
+  </div>
+  <div class="product-grid" id="product-grid"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Free shipping over $75 &middot; 30-day guarantee &middot; est. small-batch plant shop</div>
+</footer>
+
+<script src="js/plants-data.js"></script>
+<script src="js/main.js"></script>
+<!-- Snipcart: replace YOUR_PUBLIC_API_KEY once you've created a Snipcart account. See README.md -->
+<div hidden id="snipcart" data-api-key="YOUR_PUBLIC_API_KEY"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js"></script>
+</body>
+</html>

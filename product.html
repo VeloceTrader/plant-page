@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Shop &mdash; product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">plant shop</a>
+    <nav class="main-nav">
+      <a href="index.html">shop</a>
+      <a href="care-guides.html">care guides</a>
+      <a href="about.html">about</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Search">&#128269;</button>
+      <button class="icon-btn snipcart-checkout" aria-label="Cart">
+        &#128717;
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="product-detail" id="product-detail">
+    <!-- filled by JS -->
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Free shipping over $75 &middot; 30-day guarantee &middot; est. small-batch plant shop</div>
+</footer>
+
+<script src="js/plants-data.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const plant = PLANTS.find(p => p.id === params.get("id"));
+  const el = document.getElementById("product-detail");
+
+  if (!plant) {
+    el.innerHTML = `<p style="grid-column: 1 / -1; padding: 40px 0;">Plant not found. <a href="index.html" style="color: var(--green-deep); text-decoration: underline;">Back to shop</a>.</p>`;
+  } else {
+    document.title = `${plant.name} \u2014 Plant Shop`;
+    el.innerHTML = `
+      <div class="product-swatch" style="background: linear-gradient(135deg, ${plant.color} 0%, ${plant.color}CC 100%)">${plant.name}</div>
+      <div>
+        <h1>${plant.name}</h1>
+        <div class="product-latin">${plant.latin}</div>
+        <span class="product-price">$${plant.price}</span>
+        <p class="description">${plant.description}</p>
+        <div class="care-facts">
+          <div class="care-fact"><div class="label">light</div><div class="value">${plant.light}</div></div>
+          <div class="care-fact"><div class="label">difficulty</div><div class="value">${"easy / moderate / advanced".split(" / ")[plant.difficulty - 1]}</div></div>
+          <div class="care-fact"><div class="label">size</div><div class="value">${plant.size}</div></div>
+          <div class="care-fact"><div class="label">tags</div><div class="value">${plant.category.map(c => CATEGORY_LABELS[c] || c).join(", ")}</div></div>
+        </div>
+        <button
+          class="btn btn-primary snipcart-add-item"
+          data-item-id="${plant.id}"
+          data-item-price="${plant.price}"
+          data-item-url="/product.html?id=${plant.id}"
+          data-item-name="${plant.name}"
+        >Add to cart &mdash; $${plant.price}</button>
+      </div>
+    `;
+  }
+</script>
+<div hidden id="snipcart" data-api-key="YOUR_PUBLIC_API_KEY"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js"></script>
+</body>
+</html>
